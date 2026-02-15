@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sentCalls     Call[]    @relation("caller")
+  receivedCalls Call[]    @relation("callee")
+  contacts      Contact[] @relation("user")
+  contactOf     Contact[] @relation("contact")
+
+  @@map("users")
+}
+
+model Contact {
+  id        String        @id @default(cuid())
+  userId    String
+  contactId String
+  status    ContactStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+
+  user    User @relation("user", fields: [userId], references: [id])
+  contact User @relation("contact", fields: [contactId], references: [id])
+
+  @@unique([userId, contactId])
+  @@map("contacts")
+}
+
+enum ContactStatus {
+  PENDING
+  ACCEPTED
+  BLOCKED
+}
+
+model Call {
+  id        String     @id @default(cuid())
+  callerId  String
+  calleeId  String
+  status    CallStatus @default(RINGING)
+  startedAt DateTime   @default(now())
+  endedAt   DateTime?
+
+  caller User @relation("caller", fields: [callerId], references: [id])
+  callee User @relation("callee", fields: [calleeId], references: [id])
+
+  @@map("calls")
+}
+
+enum CallStatus {
+  RINGING
+  ACTIVE
+  ENDED
+  MISSED
+}

@@ -1,0 +1,21 @@
+{
+  "name": "signaling",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@call/shared-types": "*",
+    "ws": "^8.0.0",
+    "ioredis": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}

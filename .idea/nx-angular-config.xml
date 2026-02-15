@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="NxAngularConfigService" workspaceLocation="file://$PROJECT_DIR$/nx.json">
+    <projects>
+      <project name="api" file="file://$PROJECT_DIR$/apps/api/project.json" />
+      <project name="desktop" file="file://$PROJECT_DIR$/apps/desktop/project.json" />
+      <project name="signaling" file="file://$PROJECT_DIR$/apps/signaling/project.json" />
+    </projects>
+  </component>
+</project>

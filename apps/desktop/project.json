@@ -1,0 +1,16 @@
+{
+  "name": "desktop",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/desktop/src",
+  "targets": {
+    "dev": {
+      "command": "npm run dev:frontend",
+      "options": { "cwd": "apps/desktop" }
+    },
+    "build": {
+      "command": "npm run build:frontend",
+      "options": { "cwd": "apps/desktop" }
+    }
+  }
+}

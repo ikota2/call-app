@@ -1,0 +1,12 @@
+{
+  "name": "signaling",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/signaling/src",
+  "targets": {
+    "dev": {
+      "command": "npx tsx watch src/main.ts",
+      "options": { "cwd": "apps/signaling" }
+    }
+  }
+}

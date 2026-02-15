@@ -1,0 +1,21 @@
+{
+  "name": "call",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "dev:desktop": "npx nx run desktop:dev",
+    "dev:api": "npx nx run api:dev",
+    "dev:signaling": "npx nx run signaling:dev",
+    "build": "npx nx run-many --target=build",
+    "lint": "npx nx run-many --target=lint"
+  },
+  "devDependencies": {
+    "nx": "^20.3.0",
+    "typescript": "^5.7.0"
+  }
+}
